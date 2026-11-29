@@ -21,7 +21,7 @@ sudo pacman -Syu --noconfirm
 sudo pacman -S --needed --noconfirm intel-media-driver vulkan-intel
 
 # Nvidia Driver
-sudo pacman -S --needed --noconfirm git linux-cachyos-nvidia-open
+sudo pacman -S --needed --noconfirm linux-cachyos-nvidia-open
 # Nvidia System Config
 sudo tee /etc/modprobe.d/nvidia.conf >/dev/null <<'EOF'
 options nvidia_drm modeset=1
@@ -62,7 +62,7 @@ sudo pacman -S --needed --noconfirm plasma-meta ark dolphin gwenview konsole kat
 sudo systemctl enable plasmalogin
 
 # Applications & Tools
-sudo pacman -S --needed --noconfirm cachy-update brave-origin-bin easyeffects lsp-plugins-lv2 asusctl rog-control-center mpv aria2 fastfetch openssh sbctl
+sudo pacman -S --needed --noconfirm git cachy-update brave-origin-bin easyeffects lsp-plugins-lv2 asusctl rog-control-center mpv aria2 fastfetch openssh sbctl
 
 # mpv Configuration
 mkdir -p ~/.config/mpv
