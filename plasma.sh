@@ -131,6 +131,15 @@ echo '--disable-features=WaylandWpColorManagerV1' > ~/.config/brave-origin-flags
 
 # fastfetch config
 mkdir -p ~/.config/fastfetch
+cat > ~/.config/fastfetch/logo.txt << 'EOF'
+$1      /\
+$1     /  \
+$1    /\   \
+$1   /      \
+$1  /   ,,   \
+$1 /   |  |  -\
+$1/_-''    ''-_\
+EOF
 curl -fLo ~/.config/fastfetch/config.jsonc https://raw.githubusercontent.com/Sn0wCircuit/scratch/refs/heads/main/fastfetch-kde.jsonc
 
 # bashrc
