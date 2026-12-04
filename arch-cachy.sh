@@ -379,7 +379,7 @@ useradd -m -G wheel $NEWUSER
 sed -i 's/^# %wheel ALL=(ALL:ALL) NOPASSWD: ALL/%wheel ALL=(ALL:ALL) NOPASSWD: ALL/' /etc/sudoers
 bootctl --esp-path=/efi --boot-path=/boot install
 echo -e "title Arch Linux\nlinux /vmlinuz-linux-cachyos\ninitrd /initramfs-linux-cachyos.img\noptions root=PARTUUID=$ROOT_PARTUUID rw zswap.enabled=0 nowatchdog quiet splash" > /boot/loader/entries/arch.conf
-sed -i 's/^#timeout 3/timeout 3/' /efi/loader/loader.conf
+sed -i 's/^#timeout 3/timeout 0/' /efi/loader/loader.conf
 sed -i '1i default arch.conf' /efi/loader/loader.conf
 EOF
 
