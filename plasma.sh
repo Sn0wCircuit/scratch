@@ -62,7 +62,7 @@ sudo pacman -S --needed --noconfirm plasma-meta ark dolphin gwenview konsole kat
 sudo systemctl enable plasmalogin
 
 # Applications & Tools
-sudo pacman -S --needed --noconfirm git cachy-update brave-origin-bin easyeffects lsp-plugins-lv2 asusctl rog-control-center mpv aria2 fastfetch openssh sbctl
+sudo pacman -S --needed --noconfirm cachy-update firefox easyeffects lsp-plugins-lv2 asusctl rog-control-center mpv fastfetch openssh sbctl
 
 # mpv Configuration
 mkdir -p ~/.config/mpv
@@ -82,42 +82,6 @@ sub-bold=yes
 
 EOF
 
-# aria2 config
-mkdir -p ~/.config/systemd/user
-cat > ~/.config/systemd/user/aria2.service <<'EOF'
-[Unit]
-Description=Aria2 Daemon
-
-[Service]
-ExecStart=/usr/bin/aria2c
-Restart=on-failure
-
-[Install]
-WantedBy=default.target
-EOF
-mkdir -p ~/.config/aria2
-cat > ~/.config/aria2/aria2.conf << EOF
-dir=${HOME}/Downloads/
-input-file=${HOME}/.config/aria2/aria2.session
-save-session=${HOME}/.config/aria2/aria2.session
-save-session-interval=60
-max-connection-per-server=16
-split=16
-min-split-size=5M
-file-allocation=falloc
-async-dns=false
-continue=true
-enable-rpc=true
-rpc-secret=$(openssl rand -hex 16)
-quiet=true
-log=${HOME}/.config/aria2/aria2.log
-log-level=warn
-EOF
-touch ~/.config/aria2/aria2.session
-touch ~/.config/aria2/aria2.log
-systemctl --user daemon-reload
-systemctl --user enable aria2.service
-
 # System Services
 sudo systemctl enable bluetooth systemd-boot-update
 
@@ -125,9 +89,6 @@ sudo systemctl enable bluetooth systemd-boot-update
 mkdir -p ~/.local/share/easyeffects/output
 curl -fLo ~/.local/share/easyeffects/output/DTS-Built-In-Speaker.json https://raw.githubusercontent.com/Sn0wCircuit/scratch/refs/heads/main/DTS-Built-In-Speaker.json
 curl -fLo ~/.local/share/easyeffects/output/AirPods4-ANC.json https://raw.githubusercontent.com/Sn0wCircuit/scratch/refs/heads/main/AirPods4-ANC.json
-
-# brave command line flags
-echo '--disable-features=WaylandWpColorManagerV1' > ~/.config/brave-origin-flags.conf
 
 # fastfetch config
 mkdir -p ~/.config/fastfetch
@@ -173,7 +134,7 @@ curl -fLo ~/.local/share/icons/hicolor/scalable/apps/arch-app-launcher.svg https
 
 # AIOStreams Desktop
 tmp=$(mktemp -d)
-curl -fL https://github.com/Viren070/AIOStreams/releases/download/desktop-v0.28.0/aiostreams-desktop-bin.tar.gz | tar -xz -C "$tmp"
+curl -fL https://github.com/Viren070/AIOStreams/releases/download/desktop-v0.29.1/aiostreams-desktop-bin.tar.gz | tar -xz -C "$tmp"
 (cd "$(dirname "$(find "$tmp" -name PKGBUILD -print -quit)")" && makepkg -si --noconfirm)
 rm -rf "$tmp"
 
@@ -191,8 +152,8 @@ systemctl --user disable --now warp-taskbar.service
 systemctl --user mask warp-taskbar.service
 # register and connect
 warp-cli --accept-tos registration new
-warp-cli --accept-tos connect
 warp-cli --accept-tos mode warp+doh
+warp-cli --accept-tos connect
 # Fix “Limited Connectivity”
 warp-cli --accept-tos tunnel ip add 95.216.195.133
 
