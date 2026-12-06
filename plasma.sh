@@ -170,5 +170,4 @@ fi
 # chmod 600 ~/.ssh/id_* ~/.ssh/config
 # chmod 644 ~/.ssh/*.pub
 
-# grep rpc-secret ~/.config/aria2/aria2.conf
 #    󰆼 #202326
