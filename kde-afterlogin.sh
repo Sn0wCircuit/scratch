@@ -12,3 +12,9 @@ kscreen-doctor "output.eDP-1.colorProfileSource.ICC" "output.eDP-1.iccprofile.$H
 
 # Turn on numlock on startup
 kwriteconfig6 --file kcminputrc --group Keyboard --key NumLock 0
+
+echo "Done!"
+read -rp "Reboot? [Y/n]: " REBOOT
+if [[ -z $REBOOT || $REBOOT == [yY]* ]]; then
+    reboot
+fi
