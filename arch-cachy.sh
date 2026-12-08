@@ -125,6 +125,7 @@ write_cachyos_mirrorlist() {
     mkdir -p "$d"
     cat > "$d/cachyos-mirrorlist" <<'CACHY_MIRRORS'
 Server = https://mirror.krfoss.org/cachyos/repo/$arch/$repo
+Server = https://mirrors.logal.dev/cachyos/repo/$arch/$repo
 Server = https://mirror5.krfoss.org/cachyos/repo/$arch/$repo
 Server = https://mirror6.krfoss.org/cachyos/repo/$arch/$repo
 Server = https://cdn77.cachyos.org/repo/$arch/$repo
