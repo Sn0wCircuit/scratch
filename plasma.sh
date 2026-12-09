@@ -62,7 +62,7 @@ sudo pacman -S --needed --noconfirm plasma-meta ark dolphin gwenview konsole kat
 sudo systemctl enable plasmalogin
 
 # Applications & Tools
-sudo pacman -S --needed --noconfirm cachy-update firefox easyeffects lsp-plugins-lv2 asusctl rog-control-center mpv fastfetch openssh sbctl
+sudo pacman -S --needed --noconfirm cachy-update helium-browser-bin easyeffects lsp-plugins-lv2 asusctl rog-control-center mpv fastfetch openssh sbctl
 
 # mpv Configuration
 mkdir -p ~/.config/mpv
@@ -128,6 +128,9 @@ EOF
 mkdir -p ~/.local/share/icons/hicolor/scalable/apps
 curl -sL https://codeload.github.com/Antiz96/arch-update/tar.gz/main | tar -xz -C ~/.local/share/icons/hicolor/scalable/apps --wildcards --xform 's|.*/arch-|cachy-|' '*/res/icons/arch-*.svg'
 cachy-update --check --enable
+
+# helium-browser config
+echo "--disable-features=WaylandWpColorManagerV1" > ~/.config/helium-browser-flags.conf
 
 # Application Launcer icon for KDE (Arch)
 curl -fLo ~/.local/share/icons/hicolor/scalable/apps/arch-app-launcher.svg https://raw.githubusercontent.com/Sn0wCircuit/scratch/refs/heads/main/arch-app-launcher.svg
