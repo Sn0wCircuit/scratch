@@ -134,7 +134,7 @@ curl -fLo ~/.local/share/icons/hicolor/scalable/apps/arch-app-launcher.svg https
 
 # AIOStreams Desktop
 tmp=$(mktemp -d)
-curl -fL https://github.com/Viren070/AIOStreams/releases/download/desktop-v0.30.0/aiostreams-desktop-bin.tar.gz | tar -xz -C "$tmp"
+curl -fL https://github.com/Viren070/AIOStreams/releases/download/desktop-v0.31.0/aiostreams-desktop-bin.tar.gz | tar -xz -C "$tmp"
 (cd "$(dirname "$(find "$tmp" -name PKGBUILD -print -quit)")" && makepkg -si --noconfirm)
 rm -rf "$tmp"
 
