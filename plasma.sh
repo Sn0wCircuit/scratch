@@ -129,12 +129,9 @@ mkdir -p ~/.local/share/icons/hicolor/scalable/apps
 curl -sL https://codeload.github.com/Antiz96/arch-update/tar.gz/main | tar -xz -C ~/.local/share/icons/hicolor/scalable/apps --wildcards --xform 's|.*/arch-|cachy-|' '*/res/icons/arch-*.svg'
 cachy-update --check --enable
 
-# Application Launcer icon for KDE (Arch)
-curl -fLo ~/.local/share/icons/hicolor/scalable/apps/arch-app-launcher.svg https://raw.githubusercontent.com/Sn0wCircuit/scratch/refs/heads/main/arch-app-launcher.svg
-
 # AIOStreams Desktop
 tmp=$(mktemp -d)
-curl -fL https://github.com/Viren070/AIOStreams/releases/download/desktop-v0.31.0/aiostreams-desktop-bin.tar.gz | tar -xz -C "$tmp"
+curl -fL https://github.com/Viren070/AIOStreams/releases/download/desktop-v0.33.0/aiostreams-desktop-bin.tar.gz | tar -xz -C "$tmp"
 (cd "$(dirname "$(find "$tmp" -name PKGBUILD -print -quit)")" && makepkg -si --noconfirm)
 rm -rf "$tmp"
 
